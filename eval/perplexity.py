@@ -25,20 +25,18 @@ def parse_args():
     parser.add_argument(
         "--checkpoint", required=True, help="Path to checkpoint directory"
     )
+    parser.add_argument("--config", required=True, help="Path to model config YAML")
+    parser.add_argument("--data", required=True, help="Path to text file")
     parser.add_argument(
-        "--config", required=True, help="Path to model config YAML"
+        "--output",
+        default="results/perplexity.json",
+        help="Path to save results JSON (default: results/perplexity.json)",
     )
+    parser.add_argument("--device", default="cuda", help="Device (default: cuda)")
     parser.add_argument(
-        "--data", required=True, help="Path to text file"
-    )
-    parser.add_argument(
-        "--output", default=None, help="Path to save results JSON"
-    )
-    parser.add_argument(
-        "--device", default="cuda", help="Device (default: cuda)"
-    )
-    parser.add_argument(
-        "--stride", type=int, default=None,
+        "--stride",
+        type=int,
+        default=None,
         help="Stride for sliding window (default: block_size // 2)",
     )
     return parser.parse_args()
@@ -63,8 +61,12 @@ def compute_perplexity(
     """
     n = len(token_ids)
     if n <= 1:
-        return {"perplexity": float("inf"), "cross_entropy": float("inf"),
-                "num_tokens": 0, "num_windows": 0}
+        return {
+            "perplexity": float("inf"),
+            "cross_entropy": float("inf"),
+            "num_tokens": 0,
+            "num_windows": 0,
+        }
 
     nlls = []
     num_tokens = 0
@@ -111,8 +113,12 @@ def compute_perplexity(
             break
 
     if num_tokens == 0:
-        return {"perplexity": float("inf"), "cross_entropy": float("inf"),
-                "num_tokens": 0, "num_windows": num_windows}
+        return {
+            "perplexity": float("inf"),
+            "cross_entropy": float("inf"),
+            "num_tokens": 0,
+            "num_windows": num_windows,
+        }
 
     avg_nll = sum(nlls) / num_tokens
     ppl = math.exp(avg_nll)

@@ -16,13 +16,13 @@ import yaml
 
 
 def parse_args():
-    parser = argparse.ArgumentParser(description="Run lm-eval benchmarks on a litgpt checkpoint")
+    parser = argparse.ArgumentParser(
+        description="Run lm-eval benchmarks on a litgpt checkpoint"
+    )
     parser.add_argument(
         "--checkpoint", required=True, help="Path to checkpoint directory"
     )
-    parser.add_argument(
-        "--config", required=True, help="Path to model config YAML"
-    )
+    parser.add_argument("--config", required=True, help="Path to model config YAML")
     parser.add_argument(
         "--tasks",
         default=None,
@@ -30,15 +30,15 @@ def parse_args():
     )
     parser.add_argument(
         "--benchmarks",
-        default=None,
-        help="Path to benchmarks YAML config for task list and settings",
+        default="dumb-llm-eval/configs/benchmarks.yaml",
+        help="Path to benchmarks YAML config for task list and settings (default: dumb-llm-eval/configs/benchmarks.yaml)",
     )
     parser.add_argument(
-        "--output", default=None, help="Path to save results JSON"
+        "--output",
+        default="results/benchmarks.json",
+        help="Path to save results JSON (default: results/benchmarks.json)",
     )
-    parser.add_argument(
-        "--device", default="cuda", help="Device (default: cuda)"
-    )
+    parser.add_argument("--device", default="cuda", help="Device (default: cuda)")
     parser.add_argument(
         "--batch-size", type=int, default=1, help="Batch size (default: 1)"
     )
@@ -46,7 +46,9 @@ def parse_args():
         "--num-fewshot", type=int, default=None, help="Number of few-shot examples"
     )
     parser.add_argument(
-        "--limit", type=float, default=None,
+        "--limit",
+        type=float,
+        default=None,
         help="Limit number of examples per task (int for count, float for fraction)",
     )
     return parser.parse_args()

@@ -24,23 +24,29 @@ def parse_args():
     parser.add_argument(
         "--checkpoint", required=True, help="Path to checkpoint directory"
     )
+    parser.add_argument("--config", required=True, help="Path to model config YAML")
     parser.add_argument(
-        "--config", required=True, help="Path to model config YAML"
+        "--prompts",
+        default="dumb-llm-eval/prompts/default.yaml",
+        help="Path to prompts YAML (default: dumb-llm-eval/prompts/default.yaml)",
     )
     parser.add_argument(
-        "--prompts", default="prompts/default.yaml", help="Path to prompts YAML"
+        "--output",
+        default="results/generations.txt",
+        help="Path to save generations (default: results/generations.txt)",
+    )
+    parser.add_argument("--device", default="cuda", help="Device (default: cuda)")
+    parser.add_argument(
+        "--max-tokens",
+        type=int,
+        default=200,
+        help="Max tokens to generate (default: 200)",
     )
     parser.add_argument(
-        "--output", default=None, help="Path to save generations"
-    )
-    parser.add_argument(
-        "--device", default="cuda", help="Device (default: cuda)"
-    )
-    parser.add_argument(
-        "--max-tokens", type=int, default=200, help="Max tokens to generate (default: 200)"
-    )
-    parser.add_argument(
-        "--temperature", type=float, default=0.8, help="Sampling temperature (default: 0.8)"
+        "--temperature",
+        type=float,
+        default=0.8,
+        help="Sampling temperature (default: 0.8)",
     )
     parser.add_argument(
         "--top-k", type=int, default=50, help="Top-k sampling (default: 50)"
@@ -89,7 +95,11 @@ def generate(
 
     for _ in range(max_new_tokens):
         # Truncate to block_size if needed
-        idx = input_ids if input_ids.shape[1] <= block_size else input_ids[:, -block_size:]
+        idx = (
+            input_ids
+            if input_ids.shape[1] <= block_size
+            else input_ids[:, -block_size:]
+        )
 
         logits = model(idx)
         logits = logits[:, -1, :]
