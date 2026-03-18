@@ -1,0 +1,37 @@
+# Fixed prompts for qualitative evaluation across checkpoints.
+# Use the same prompts every time to track progression.
+
+prompts:
+  # General language modeling
+  - name: news_article
+    text: "The president announced today that"
+
+  - name: story_opening
+    text: "Once upon a time, in a small village nestled between the mountains,"
+
+  - name: technical_writing
+    text: "The main advantage of using a hash table over a binary search tree is"
+
+  # Factual knowledge
+  - name: geography
+    text: "The capital of France is"
+
+  - name: science
+    text: "Water boils at 100 degrees Celsius because"
+
+  # Reasoning / coherence
+  - name: cause_effect
+    text: "The bridge collapsed because the engineers had failed to"
+
+  - name: comparison
+    text: "Python is often preferred over C++ for data science because"
+
+  # Cybersecurity domain (baseline before continued pretraining)
+  - name: cyber_vulnerability
+    text: "A buffer overflow vulnerability occurs when"
+
+  - name: cyber_network
+    text: "To detect lateral movement in a network, security analysts should"
+
+  - name: cyber_incident
+    text: "The first step in responding to a ransomware incident is to"

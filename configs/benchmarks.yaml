@@ -1,0 +1,15 @@
+# Default benchmark suite for GPT-2 scale pretrained models.
+# These benchmarks have published GPT-2 baselines for comparison:
+#   - GPT-2 small (124M):  LAMBADA ~32%, HellaSwag ~31%
+#   - GPT-2 medium (350M): LAMBADA ~47%, HellaSwag ~40%
+#   - GPT-2 large (774M):  LAMBADA ~56%, HellaSwag ~46%
+
+tasks:
+  - lambada_openai
+  - hellaswag
+  - piqa
+  - arc_easy
+  - winogrande
+
+num_fewshot: 0
+limit: null
